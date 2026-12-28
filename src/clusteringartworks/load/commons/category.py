@@ -1,5 +1,4 @@
 import math
-
 from clusteringartworks.params import *
 
 def gather_category(category_name:str):
