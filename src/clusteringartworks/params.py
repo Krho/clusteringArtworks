@@ -23,7 +23,11 @@ CREATOR = "P170"
 
 #Images
 IMAGE_HEIGHT = '120px'
-IMAGE_WIDTH = 120
+IMAGE_WIDTH = 180
 
 #TEST
 CATEGORY_TEST = 'Paintings by Charles-Amédée-Philippe van Loo'
+
+
+def local_name(file):
+    return f'img/{IMAGE_WIDTH}-{file.title()}'
