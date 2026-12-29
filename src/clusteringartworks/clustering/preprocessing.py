@@ -10,14 +10,6 @@ def file_to_np(file):
     np_array = image_to_np(file_name)
     return file_name, np_array
 
-def local_name(file):
-    return f'img/{IMAGE_HEIGHT}-{file.title()}'
-
-def download_image(file):
-    local_file = open(local_name(file))
-    if not local_file:
-        file.download(filename=local_name, url_param=IMAGE_HEIGHT)
-
 def image_to_np( infilename ) :
     img = Image.open( infilename )
     img.load()

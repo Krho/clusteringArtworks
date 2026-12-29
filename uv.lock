@@ -82,6 +82,7 @@ name = "clusteringartworks"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "joblib" },
     { name = "opencv-python" },
     { name = "pillow" },
     { name = "pywikibot" },
@@ -91,6 +92,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "joblib", specifier = ">=1.6.0" },
     { name = "opencv-python", specifier = ">=5.1.0.95" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pywikibot", specifier = ">=11.10.0" },

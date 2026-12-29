@@ -110,3 +110,6 @@ ENV/
 
 #imgs
 img/*
+
+#models
+trained_pca_*

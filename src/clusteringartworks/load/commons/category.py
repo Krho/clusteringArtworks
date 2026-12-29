@@ -23,21 +23,19 @@ def is_artwork(category_name:str):
     category =pywikibot.Category(COMMONS, f"Category:{category_name}")
     return next(category.interwiki(), False)
 
-def download(category_name:str, *, max=1_000_000):
-    iter = 0
+def download(category_name:str, *, max=500, offset=None):
     category =pywikibot.Category(COMMONS, f"Category:{category_name}")
-    for page in category.articles():
-        if iter > max:
-            break
-        if page.namespace() == FILE_NAMESPACE:
-                download_image(page)
-                iter += 1
+    for page in category.articles(
+        total=max, 
+        namespaces=FILE_NAMESPACE,
+        # sortby='timestamp'
+        ):
+            download_image(page)
 
 def download_image(file):
-    local = local_name(file)
-    try:
-         open(local)
-    except:
-        file.download(filename=local, url_param=IMAGE_HEIGHT)
+    local = local_name(file, category="bob")
+    file.download(filename=local, url_param=f'{IMAGE_WIDTH}px')
 
-download("Files from Google Arts & Culture", max=2000)
+download(
+    CATEGORY_TEST
+    )

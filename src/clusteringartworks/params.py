@@ -22,12 +22,14 @@ DEPICT = "P180"
 CREATOR = "P170"
 
 #Images
-IMAGE_HEIGHT = '120px'
 IMAGE_WIDTH = 180
 
 #TEST
 CATEGORY_TEST = 'Paintings by Charles-Amédée-Philippe van Loo'
 
 
-def local_name(file):
-    return f'img/{IMAGE_WIDTH}-{file.title()}'
+def local_name(file, *, category=None):
+    if category:
+        return f'img/{category}/{IMAGE_WIDTH}-{file.title()}'
+    else:
+        return f'img/{IMAGE_WIDTH}-{file.title()}'
